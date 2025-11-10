@@ -1,0 +1,48 @@
+/* Navbar.css */
+
+.navbar {
+  background-color: #2563eb; /* Blue */
+  color: white;
+  width: 100%;
+  padding: 12px 0;
+  border-radius:10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.nav-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.highlight {
+  color: #facc15; /* Yellow */
+}
+
+.nav-links {
+  display: flex;
+  gap: 50px;
+  list-style: none;
+}
+
+.nav-item {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-item:hover {
+  color: #facc15; /* Yellow hover */
+}
+
+

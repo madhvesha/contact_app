@@ -1,0 +1,68 @@
+/* EditContactPage.css */
+
+.EditContactPage {
+  max-width: 500px;
+  margin: 60px auto;
+  padding: 30px 40px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.EditContactPage h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #2563eb; /* Nice blue */
+  font-size: 1.8rem;
+}
+
+.EditContactPage form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.EditContactPage label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.EditContactPage input,
+.EditContactPage select {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: border-color 0.2s ease;
+}
+
+.EditContactPage input:focus,
+.EditContactPage select:focus {
+  border-color: #2563eb;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.EditContactPage button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 10px;
+}
+
+.EditContactPage button:hover {
+  background-color: #1e40af;
+}
+
+.EditContactPage button:active {
+  background-color: #1d4ed8;
+}
+
