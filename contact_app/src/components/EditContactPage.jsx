@@ -1,7 +1,7 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react'
 import '../Styles/EditContact.css'
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 function EditContactPage() {
     const [formData, setFormData] = useState({
@@ -10,6 +10,7 @@ function EditContactPage() {
     phno: "",
     loc_type: "",
   });
+  const navigate = useNavigate();
     const { id } = useParams(); 
     useEffect(()=>{
         axios.get(`http://localhost:5000/api/contact/${id}`)
@@ -21,6 +22,7 @@ function EditContactPage() {
           last_name: data.last_name || "",
           phno: data.phno || "",
           loc_type: data.loc_type || "",
+
         });
         })
         .catch((err)=>{
@@ -43,6 +45,7 @@ function EditContactPage() {
     .then((res)=>{
       console.log(res)
       alert('Contact Updated Successfully')
+       navigate("/contactlist");
     })
     .catch((err)=>{
       console.log(err)

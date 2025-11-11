@@ -4,6 +4,7 @@ import ContactForm from './ContactForm'
 import Navbar from './Navbar'
 import ContactList from './ContactList'
 import EditContactPage from './EditContactPage'
+import ViewContact from './ViewContact'
 
 function ContactPage() {
     return (
@@ -13,6 +14,7 @@ function ContactPage() {
                 <Route path='/contactform' element={<ContactForm />} />
                 <Route path='/contactlist' element={<ContactList />} />
                 <Route path='/contactlist/:id' element={<EditContactPage />} />
+                <Route path='/viewcontact/:id' element={<ViewContact />} />
             </Routes>
         </div>
     )

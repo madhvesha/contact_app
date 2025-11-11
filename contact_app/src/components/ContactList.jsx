@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import "../Styles/ContactList.css";
-import { Navigate,useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 // import Button from 'react-bootstrap/Button';
 
 function ContactList() {
   let [contacts, setContacts] = useState([]);
-  let [force, setForce]=useState(0)
+  // let [force, setForce] = useState(0)
 
   useEffect(() => {
     axios
@@ -18,53 +18,33 @@ function ContactList() {
       .catch((err) => {
         console.error(err);
       });
-  }, [force]);
-  function delete_contact(id){
-      axios.delete(`http://localhost:5000/api/contact/${id}`)
-      .then((res)=>{
-        console.log(res)
-        setForce(++force)
-      })
-      .catch((err)=>{
-        console.log(err)
-      })
-  }
+  }, []);
   const navigate = useNavigate()
-function edit_contact(id) {
-        navigate(`/contactlist/${id}`)
-}
+  function single_contact(id) {
+    navigate(`/viewcontact/${id}`)
+  }
   return (
     <div className="contact-list-container">
-      <h2>Contact Directory</h2>
-      {contacts.length === 0 ? (
-        <p className="no-data">No contacts found.</p>
-      ) : (
-        <table className="contact-table">
-          <thead>
-            <tr>
-              <th>First Name</th>
-              <th>Last Name</th>
-              <th>Phone Number</th>
-              <th>Location Type</th>
-              <th>Edit</th>
-              <th>Delete</th>
-            </tr>
-          </thead>
-          <tbody>
-            {contacts.map((contact, index) => (
-              <tr key={index}>
-                <td>{contact.first_name}</td>
-                <td>{contact.last_name}</td>
-                <td>{contact.phno}</td>
-                <td>{contact.loc_type}</td>
-                <td><button onClick={()=>{edit_contact(contact._id)}} className="btn btn-warning">Edit</button></td>
-                <td><button onClick={()=>{delete_contact(contact._id)}} className="btn btn-danger">Delete</button></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-    </div>
+  <h2>Contact Directory</h2>
+
+  {/* Add a separate grid container for the cards */}
+  <div className="contact-grid">
+    {contacts.map((contact, index) => (
+      <div key={index} className="contact-item">
+        <Link to={`/viewcontact/${contact._id}`}>
+          <h4>{contact.first_name} {contact.last_name}</h4>
+        </Link>
+        <button
+          onClick={() => single_contact(contact._id)}
+          className="btn btn-info"
+        >
+          Contact Info
+        </button>
+      </div>
+    ))}
+  </div>
+</div>
+
   );
 }
 

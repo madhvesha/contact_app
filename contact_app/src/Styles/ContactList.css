@@ -1,64 +1,76 @@
+/* Outer container */
 .contact-list-container {
-  max-width: 900px;
-  margin: 40px auto;
-  padding: 20px;
-  background: #f9fafb;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  text-align: center;
+  background-color: #f8f9fa;
+  min-height: 100vh;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  padding: 30px;
+  text-align: center;
 }
 
-h2 {
-  margin-bottom: 20px;
+/* Header */
+.contact-list-container h2 {
   color: #1e40af;
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #2563eb;
+  display: inline-block;
+  padding-bottom: 5px;
 }
 
-.contact-table {
-  width: 100%;
-  border-collapse: collapse;
-  background-color: white;
-  border-radius: 8px;
-  overflow: hidden;
+/* ✅ Grid only applies to cards */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* two cards per row */
+  gap: 25px;
+  justify-content: center;
+  align-items: start;
+  max-width: 800px;
+  margin: 0 auto;
 }
 
-.contact-table th,
-.contact-table td {
-  padding: 12px 16px;
-  text-align: left;
-  border-bottom: 1px solid #e5e7eb;
-}
-
-.contact-table th {
-  background-color: #2563eb;
-  color: white;
-  text-transform: uppercase;
-  font-size: 14px;
-}
-
-.contact-table tr:hover {
-  background-color: #f1f5f9;
-  transition: background 0.3s ease;
-}
-
-.contact-table td {
-  font-size: 15px;
-  color: #374151;
-}
-
-.loading {
+/* Each card */
+.contact-item {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  padding: 20px;
   text-align: center;
-  color: #2563eb;
-  font-size: 18px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.error {
-  text-align: center;
-  color: #dc2626;
-  font-weight: bold;
+.contact-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
 }
 
-.no-data {
-  color: #6b7280;
-  font-size: 16px;
+/* Contact name link */
+.contact-item h4 {
+  color: #007bff;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.contact-item h4:hover {
+  text-decoration: underline;
+}
+
+/* Button styling */
+.btn {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 15px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-info {
+  background-color: #17a2b8;
+  color: #fff;
+}
+
+.btn-info:hover {
+  background-color: #138496;
+  transform: scale(1.05);
 }

@@ -19,10 +19,11 @@ exports.getContacts = async (req, res) => {
 
 exports.getContactById = async (req, res) => {
 
-    const contact = await cntSchema.find({_id:req.params.id});
+    const contact = await cntSchema.findOne({_id:req.params.id});
     res.status(200).json({
       message: "Contact fetched successfully",
-      data:contact[0]});
+      data:contact
+    });
 };
 
 exports.updateContact = async (req, res) => {
