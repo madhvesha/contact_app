@@ -7,9 +7,11 @@ function Navbar() {
         <nav className="navbar">
             <div className="nav-container">
 
-                <h1 className="nav-logo">
-                    Contact<span className="highlight">App</span>
-                </h1>
+                <Link to="/"><h1 className="nav-logo">
+                    <span className="my_name">MP</span>
+                    <span className="main_logo">Contact</span>
+                    <span className="highlight">App</span>
+                </h1></Link>
                 <ul className="nav-links">
                     <li>
                         <Link to="/" className="nav-item"> Home </Link>
